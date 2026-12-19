@@ -18,16 +18,27 @@ type result struct {
 }
 
 func checkHost(host string, timeout time.Duration) result {
-	address := host
-	if !strings.Contains(host, ":") {
-		address += ":80"
-	}
+	address := hostAddress(host)
 	connection, err := net.DialTimeout("tcp", address, timeout)
 	if err != nil {
-		return result{Host: host, Address: address, Error: err.Error()}
+		message := err.Error()
+		if networkError, ok := err.(net.Error); ok && networkError.Timeout() {
+			message = "timeout"
+		}
+		return result{Host: host, Address: address, Error: message}
 	}
 	_ = connection.Close()
 	return result{Host: host, Address: address, Reachable: true}
+}
+
+func hostAddress(host string) string {
+	if _, _, err := net.SplitHostPort(host); err == nil {
+		return host
+	}
+	if net.ParseIP(host) != nil && strings.Contains(host, ":") {
+		return net.JoinHostPort(host, "80")
+	}
+	return net.JoinHostPort(host, "80")
 }
 
 func main() {

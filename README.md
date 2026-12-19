@@ -9,4 +9,5 @@ go test ./...
 ```
 
 When no port is provided, port 80 is used. The JSON output is useful for
-scripts and monitoring checks.
+scripts and monitoring checks. Connection timeouts are reported as `timeout`,
+and IPv6 hosts without a port are supported.
