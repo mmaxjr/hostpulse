@@ -11,3 +11,8 @@ go test ./...
 When no port is provided, port 80 is used. The JSON output is useful for
 scripts and monitoring checks. Connection timeouts are reported as `timeout`,
 and IPv6 hosts without a port are supported.
+
+## Dependencies
+
+The project uses only the Go standard library and has no third-party runtime
+dependencies.
