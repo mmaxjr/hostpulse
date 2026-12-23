@@ -5,6 +5,7 @@ Small CLI for checking whether TCP hosts are reachable.
 ```text
 go run . 127.0.0.1:22 example.com:443
 go run . --timeout 500ms --json example.com:443
+go run . --timeout 1s '[::1]:80'
 go test ./...
 ```
 
